@@ -1,11 +1,11 @@
- var parseHeadline = function(str) {
-   var headlineRegExp =  /^(\#{1,6})([^\#\n]+)$/m;
-   var stra = [];
-   while ((stra = headlineRegExp.exec(str)) !== null) {
-     count = stra[1].length;
-     str = str.replace(stra[0], '<h' + count + '>' + stra[2] + '</h' + count + '>' + '\n');
-   }
-   return str;
+var parseHeadline = function(str) {
+  var headlineRegExp =  /^(\#{1,6})([^\#\n]+)$/m;
+  var stra = [];
+  while ((stra = headlineRegExp.exec(str)) !== null) {
+    count = stra[1].length;
+    str = str.replace(stra[0], '<h' + count + '>' + stra[2] + '</h' + count + '>' + '\n');
+  }
+  return str;
  }
 
 var parseHorizontaleLine = function(str) {
@@ -17,19 +17,30 @@ var parseHorizontaleLine = function(str) {
   return str;
 }
 
-<<<<<<< HEAD
+
 var parseBold = function(str) {
   var boldRegExp = /(\*\*)(.*?)\1/;
   var stra = [];
   while ((stra = boldRegExp.exec(str)) !== null) {
     str = str.replace(stra[0], '<strong>' + stra[2] + '</strong>')
-=======
+  }  
+  return str; 
+}
+
 var parseLink = function(str) {
   var linkRegExp = /\[([^\[]+)\]\(([^\)]+)\)/;
   var stra = [];
   while ((stra = linkRegExp.exec(str)) !== null) {
     str = str.replace(stra[0], '<a ' + 'href="' + stra[2] + '">' + stra[1] + '</a>');
->>>>>>> link
+  }
+  return str;
+}
+
+var parseItalic = function(str) {
+  var italicRegExp = /(\*|_)(.*?)\1/;
+  var stra = [];
+  while ((stra = italicRegExp.exec(str)) !== null) {
+  str = str.replace(stra[0], '<i>' + stra[2] + '</i>')
   }
   return str;
 }
@@ -39,11 +50,9 @@ var markdown = {
     'use strict';
     str = parseHeadline(str);
     str = parseHorizontaleLine(str);
-<<<<<<< HEAD
     str = parseBold(str);
-=======
     str = parseLink(str);
->>>>>>> link
+    str = parseItalic(str);
     return str;
   }
 };
