@@ -17,11 +17,19 @@ var parseHorizontaleLine = function(str) {
   return str;
 }
 
+<<<<<<< HEAD
 var parseBold = function(str) {
   var boldRegExp = /(\*\*)(.*?)\1/;
   var stra = [];
   while ((stra = boldRegExp.exec(str)) !== null) {
     str = str.replace(stra[0], '<strong>' + stra[2] + '</strong>')
+=======
+var parseLink = function(str) {
+  var linkRegExp = /\[([^\[]+)\]\(([^\)]+)\)/;
+  var stra = [];
+  while ((stra = linkRegExp.exec(str)) !== null) {
+    str = str.replace(stra[0], '<a ' + 'href="' + stra[2] + '">' + stra[1] + '</a>');
+>>>>>>> link
   }
   return str;
 }
@@ -31,7 +39,11 @@ var markdown = {
     'use strict';
     str = parseHeadline(str);
     str = parseHorizontaleLine(str);
+<<<<<<< HEAD
     str = parseBold(str);
+=======
+    str = parseLink(str);
+>>>>>>> link
     return str;
   }
 };
