@@ -53,6 +53,15 @@ var parseStrong = function(str) {
 return str;
 }
 
+var parseCode = function(str) {
+  var codeRegExp = /`{1}(\w+)`{1}/;
+  var stra = [];
+  while ((stra = codeRegExp.exec(str)) !== null) {
+    str = str.replace(stra[0], '<pre>' + stra[1] + '</pre>');
+  }
+  return str;
+}
+
 var markdown = {
   parse: function (str, strict) {
     'use strict';
@@ -62,6 +71,7 @@ var markdown = {
     str = parseLink(str);
     str = parseStrong(str);
     str = parseItalic(str);
+    str = parseCode(str);
     return str;
   }
 };
