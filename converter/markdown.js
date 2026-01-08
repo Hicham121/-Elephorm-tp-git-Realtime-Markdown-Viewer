@@ -46,14 +46,24 @@ var parseStrong = function(str) {
 return str;
 }
 
+var parseItalic = function(str) {
+  var italicRegExp = /(\*|_)(.*?)\1/;
+  var stra = [];
+  while ((stra = italicRegExp.exec(str)) !== null) {
+    str = str.replace(stra[0], '<i>' + stra[2] + '</i>')
+  }
+   return str;
+}
+
 var markdown = {
-  parse: function (str, strict) {
+   parse: function (str, strict) {
     'use strict';
     str = parseHeadline(str);
     str = parseHorizontaleLine(str);
     str = parseBold(str);
     str = parseLink(str);
     str = parseStrong(str);
+    str = parseItalic(str);
     return str;
   }
 };
